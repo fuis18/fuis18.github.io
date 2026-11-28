@@ -29,4 +29,28 @@ const { title, description } = Astro.props;
 <meta property="twitter:title" content={title} />
 <meta property="twitter:description" content={description} />
 
+<script is:inline>
+  (() => {
+    let theme = "system";
+    try {
+      theme = localStorage.getItem("theme") || "system";
+    } catch {}
+    const resolved =
+      theme === "system"
+        ? matchMedia("(prefers-color-scheme: dark)").matches
+          ? "dark"
+          : "light"
+        : theme;
+    document.documentElement.classList.add(resolved);
+
+    document.addEventListener("astro:before-swap", (event) => {
+      const current = document.documentElement.classList.contains("dark")
+        ? "dark"
+        : "light";
+      const newDocument = event.newDocument;
+      if (newDocument) newDocument.documentElement.classList.add(current);
+    });
+  })();
+</script>
+
 <ClientRouter />

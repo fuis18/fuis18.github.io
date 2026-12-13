@@ -1,3 +1,7 @@
+---
+import "@/styles/theme-toggle.css";
+---
+
 <button id="theme-toggle" aria-label="Toggle light and dark theme">
   <svg
     class="sun"
@@ -85,26 +89,3 @@
   setupToggle();
   document.addEventListener("astro:page-load", setupToggle);
 </script>
-
-<style>
-  button {
-    background: none;
-    border: none;
-    cursor: pointer;
-    color: var(--color-title);
-    padding: 0.5rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 0.5rem;
-    transition: background-color 0.2s;
-  }
-
-  button:hover {
-    background-color: var(--background-secondary);
-  }
-
-  .hidden {
-    display: none;
-  }
-</style>

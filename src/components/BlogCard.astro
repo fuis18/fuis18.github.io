@@ -1,4 +1,6 @@
 ---
+import "@/styles/cards.css";
+
 import type { Localized } from "@/types";
 import { DEFAULT_LANG, getLang } from "@/lib/i18n";
 import { m } from "@/paraglide/messages";
@@ -57,22 +59,5 @@ const pickTags = (localized: Localized<string[]>) =>
   hr {
     min-width: 12rem;
     width: 50%;
-  }
-  .card-title {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-  }
-  h2 {
-    font-size: 1.125rem;
-  }
-  .card-title {
-    display: block;
-  }
-  @media screen and (width >= 700px) {
-    .card-title {
-      display: flex;
-    }
   }
 </style>

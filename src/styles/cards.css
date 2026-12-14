@@ -1,0 +1,29 @@
+/*
+ * Card title rules shared by BlogCard.astro and ProjectCard.astro —
+ * plain, unscoped stylesheet (search.css convention). Dedupes the h2
+ * sizing that was repeated in both components and consolidates the
+ * .card-title rules that lived in globals.css and BlogCard.astro (which
+ * carried conflicting display values: flex was overwritten by block).
+ */
+
+.card-title {
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* BlogCard wraps the h2 in a div.card-title; ProjectCard puts the class
+   on the h2 itself. */
+.card-title h2,
+h2.card-title {
+  font-size: 1.125rem;
+}
+
+/* BlogCard only: block on narrow viewports, flex row (title + tooltip)
+   from 700px up. Scoped to the div so the projects page h2.card-title
+   is never turned into a flex container. */
+@media screen and (width >= 700px) {
+  div.card-title {
+    display: flex;
+    gap: 1rem;
+  }
+}

@@ -1,0 +1,47 @@
+/*
+ * Prose (blog post body) styles — plain, unscoped stylesheet (search.css
+ * convention). Moved out of pages/blog/[slug].astro, where they lived as
+ * :global() rules inside a scoped <style> block; imported by that page.
+ */
+
+.prose {
+  display: grid;
+  gap: 1.25rem;
+  line-height: 1.7;
+  color: var(--color-title);
+}
+
+.prose :is(h1, h2, h3) {
+  margin-top: 1rem;
+}
+
+.prose a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.prose a:hover {
+  color: var(--color-hover);
+}
+
+.prose :is(ul, ol) {
+  padding-inline-start: 1.5rem;
+}
+
+.prose li {
+  list-style: revert;
+}
+
+.prose :not(pre) > code {
+  padding: 0.125rem 0.375rem;
+  border: 1px solid var(--border);
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+}
+
+.prose pre {
+  overflow-x: auto;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+}

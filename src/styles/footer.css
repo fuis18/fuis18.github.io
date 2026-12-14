@@ -1,0 +1,22 @@
+/*
+ * Site footer — plain, unscoped stylesheet (search.css convention).
+ * Imported by Footer.astro. The project has a single <footer> element
+ * (globals.css already targets bare `footer` in its width media queries).
+ */
+
+footer {
+  margin-inline: auto;
+  padding: 1rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-size: 0.875rem;
+  align-items: center;
+}
+
+@media screen and (width >= 640px) {
+  footer {
+    flex-direction: row;
+  }
+}

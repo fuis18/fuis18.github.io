@@ -1,0 +1,84 @@
+/*
+ * Language dropdown — plain, unscoped stylesheet (search.css convention).
+ * Imported by LangDropdown.astro. Same pattern as the lang-switcher.css
+ * of the other projects (animated variant).
+ */
+
+.lang-dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.lang-trigger {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 8px;
+  color: var(--color-title);
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.lang-trigger:hover {
+  background: var(--bg-hover);
+}
+
+.lang-chevron {
+  width: 0.6rem;
+  height: 0.6rem;
+  color: var(--color);
+  transform: rotate(90deg);
+  transition: transform 0.2s;
+}
+
+.open .lang-chevron {
+  transform: rotate(180deg);
+}
+
+.lang-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 100%;
+  list-style: none;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 4px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 30;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  transition:
+    opacity 0.15s,
+    transform 0.15s,
+    visibility 0.15s;
+}
+
+.open .lang-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.lang-menu button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-radius: 2px;
+  padding: 4px 8px;
+  color: var(--color-title);
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.lang-menu button:hover,
+.lang-menu button.active {
+  background: var(--bg-hover);
+}

@@ -2,7 +2,7 @@
 import "@/styles/theme-toggle.css";
 ---
 
-<button id="theme-toggle" aria-label="Toggle light and dark theme">
+<button class="theme-toggle" aria-label="Toggle light and dark theme">
   <svg
     class="sun"
     xmlns="http://www.w3.org/2000/svg"
@@ -50,7 +50,7 @@ import "@/styles/theme-toggle.css";
     controller?.abort();
     controller = new AbortController();
 
-    const btn = document.getElementById("theme-toggle");
+    const btn = document.querySelector(".theme-toggle");
     if (!btn) return;
 
     const sunIcon = btn.querySelector(".sun")!;

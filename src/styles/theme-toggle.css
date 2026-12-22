@@ -1,12 +1,12 @@
 /*
  * Theme toggle button — plain, unscoped stylesheet (search.css
- * convention). Imported by ThemeToggle.astro. Anchored to #theme-toggle
- * (the button's id) so the rules stay scoped to it now that they are
+ * convention). Imported by ThemeToggle.astro. Anchored to .theme-toggle
+ * (the button's class) so the rules stay scoped to it now that they are
  * global. Note: the hover background was var(--background-secondary),
  * which does not exist in this project — fixed to var(--bg-secondary).
  */
 
-#theme-toggle {
+.theme-toggle {
   background: none;
   border: none;
   cursor: pointer;
@@ -19,10 +19,10 @@
   transition: background-color 0.2s;
 }
 
-#theme-toggle:hover {
+.theme-toggle:hover {
   background-color: var(--bg-secondary);
 }
 
-#theme-toggle .hidden {
+.theme-toggle .hidden {
   display: none;
 }

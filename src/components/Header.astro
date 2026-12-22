@@ -5,11 +5,11 @@ import { SITE, LINKS } from "@/consts";
 import { m } from "@/paraglide/messages";
 const { pathname } = Astro.url;
 
-import LangDropdown from "./LangDropdown.astro";
+import LangSwitcher from "./LangSwitcher.astro";
 import ThemeToggle from "./ThemeToggle.astro";
 ---
 
-<header id="header">
+<header class="site-header">
   <div class="header-inner">
     <div class="header-left">
       <a href="/" class="JP">{SITE.TITLE}</a>
@@ -36,7 +36,7 @@ import ThemeToggle from "./ThemeToggle.astro";
       }
     </nav>
     <div class="header-rigth">
-      <LangDropdown />
+      <LangSwitcher />
       <ThemeToggle />
     </div>
   </div>
@@ -93,7 +93,7 @@ import ThemeToggle from "./ThemeToggle.astro";
   }
 
   function handleScroll() {
-    const header = document.getElementById("header");
+    const header = document.querySelector(".site-header");
     if (header) header.classList.toggle("scrolled", window.scrollY > 0);
   }
 

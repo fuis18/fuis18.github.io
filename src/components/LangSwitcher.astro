@@ -5,7 +5,7 @@ import TriangleIcon from "@/assets/svg-tools/triangle.svg";
 import { LANGS } from "@/lib/i18n";
 ---
 
-<div class="lang-dropdown" id="lang-dropdown">
+<div class="lang-switcher">
   <button
     type="button"
     class="lang-trigger"
@@ -44,7 +44,7 @@ import { LANGS } from "@/lib/i18n";
     controller = new AbortController();
     const signal = controller.signal;
 
-    const root = document.getElementById("lang-dropdown");
+    const root = document.querySelector(".lang-switcher");
     const trigger = document.getElementById("lang-trigger");
     const menu = document.getElementById("lang-menu");
     const value = document.getElementById("lang-value");

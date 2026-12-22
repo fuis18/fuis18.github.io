@@ -1,11 +1,12 @@
 /*
  * Site header — plain, unscoped stylesheet (search.css convention).
- * Imported by Header.astro. The element carries id="header", so the
- * sticky/scrolled rules are anchored to #header and never leak into the
- * <header class="post-header"> of the blog post page.
+ * Imported by Header.astro. The element carries .site-header, so the
+ * sticky/scrolled rules are anchored to that class and never leak into
+ * the <header class="post-header"> of the blog post page (same
+ * anchoring as the header.css of the other projects).
  */
 
-#header {
+.site-header {
   position: sticky;
   top: 0;
   z-index: 40;
@@ -28,14 +29,14 @@
   min-height: 4rem;
 }
 
-#header.scrolled {
+.site-header.scrolled {
   background-color: color-mix(in srgb, var(--bg-primary) 95%, transparent);
   border-bottom-color: var(--border);
   backdrop-filter: blur(12px);
 }
 
 @supports (backdrop-filter: blur(1px)) {
-  #header.scrolled {
+  .site-header.scrolled {
     background-color: color-mix(in srgb, var(--bg-primary) 60%, transparent);
   }
 }

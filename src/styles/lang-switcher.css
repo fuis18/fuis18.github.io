@@ -1,10 +1,10 @@
 /*
- * Language dropdown — plain, unscoped stylesheet (search.css convention).
- * Imported by LangDropdown.astro. Same pattern as the lang-switcher.css
+ * Language switcher — plain, unscoped stylesheet (search.css convention).
+ * Imported by LangSwitcher.astro. Same pattern as the lang-switcher.css
  * of the other projects (animated variant).
  */
 
-.lang-dropdown {
+.lang-switcher {
   position: relative;
   display: inline-block;
 }

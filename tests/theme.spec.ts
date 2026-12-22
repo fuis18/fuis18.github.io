@@ -9,7 +9,7 @@ test.describe("Theme toggle", () => {
 
   test("1. Cambiar de light a dark", async ({ page }) => {
     const html = page.locator("html");
-    const toggle = page.locator("#theme-toggle");
+    const toggle = page.locator(".theme-toggle");
 
     await expect(html).toHaveClass(/light/);
 
@@ -21,7 +21,7 @@ test.describe("Theme toggle", () => {
 
   test("2. Cambiar de dark a light", async ({ page }) => {
     const html = page.locator("html");
-    const toggle = page.locator("#theme-toggle");
+    const toggle = page.locator(".theme-toggle");
 
     await toggle.click();
     await expect(html).toHaveClass(/dark/);
@@ -33,7 +33,7 @@ test.describe("Theme toggle", () => {
 
   test("3. Persistencia del tema entre páginas", async ({ page }) => {
     const html = page.locator("html");
-    const toggle = page.locator("#theme-toggle");
+    const toggle = page.locator(".theme-toggle");
 
     await toggle.click();
     await expect(html).toHaveClass(/dark/);

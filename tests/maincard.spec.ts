@@ -336,7 +336,7 @@ test.describe("MainCard modes", () => {
     expect(colors.bg).toBe("#4a4a4a");
     expect(colors.hover).toBe(colors.highlight);
 
-    await page.click("#theme-toggle");
+    await page.click(".theme-toggle");
     await expect(page.locator("html")).toHaveClass(/dark/);
 
     await expect.poll(nodeColor).toBe("#c9c9c9");
@@ -344,7 +344,7 @@ test.describe("MainCard modes", () => {
     colors = await skillNodeColors();
     expect(colors.hover).toBe(colors.highlight);
 
-    await page.click("#theme-toggle");
+    await page.click(".theme-toggle");
     await expect(page.locator("html")).toHaveClass(/light/);
 
     await expect.poll(nodeColor).toBe("#4a4a4a");
@@ -414,7 +414,7 @@ test.describe("MainCard modes", () => {
     // Cambiar de tema intercambia las variantes:
     // light: reposo a color / hover-activo monocromático tintado.
     // dark: reposo monocromático tintado / hover-activo a color.
-    await page.click("#theme-toggle");
+    await page.click(".theme-toggle");
     await expect(page.locator("html")).toHaveClass(/dark/);
     await expect
       .poll(async () => (await badgeState(page, "rust")).base)
@@ -423,7 +423,7 @@ test.describe("MainCard modes", () => {
       .poll(async () => (await badgeState(page, "rust")).hover)
       .not.toContain("%23ccc");
 
-    await page.click("#theme-toggle");
+    await page.click(".theme-toggle");
     await expect(page.locator("html")).toHaveClass(/light/);
     await expect
       .poll(async () => (await badgeState(page, "rust")).base)
